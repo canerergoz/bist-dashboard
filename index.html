@@ -161,6 +161,7 @@
   .detail-row{display:grid;grid-template-columns:minmax(96px,.9fr) minmax(0,1.3fr);gap:8px;
               padding:7px 0;border-bottom:1px solid var(--line);font-size:calc(13px * var(--fs));}
   .detail-row:last-child{border-bottom:none;}
+  .detail-row>div{min-width:0;overflow-wrap:anywhere;}
   .detail-row .k{color:var(--sub);font-size:calc(11px * var(--fs));font-weight:700;}
   .detail-note{font-size:calc(12px * var(--fs));line-height:1.35;color:var(--ink);margin-top:8px;}
   .detail-symbol-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;}
@@ -369,16 +370,16 @@
       <details class="karne-detay">
         <summary>Bu veriler ne anlama geliyor? (kısa sözlük)</summary>
         <div class="detail-grid" style="font-size:12px">
-          <div class="detail-row"><div class="k">F/K</div><div>Fiyat/Kazanç: şirketin piyasa değerinin yıllık net kârına oranı. "Kârının kaç katına satılıyor?" Düşükse ucuz OLABİLİR ama tek başına yetmez — sektörüyle kıyasla. Şirket zarardaysa F/K hesaplanmaz (boş kalması normaldir).</div></div>
+          <div class="detail-row"><div class="k">F/K</div><div>Fiyat/Kazanç: paketteki piyasa değerinin son 12 aylık (TTM) net kâra oranı. Bu kâr, aşağıdaki raporlanan dönem net kârından farklı olabilir. TTM kâr pozitif değilse veya gerekli veriler yoksa oran üretilmez. Düşük oran tek başına ucuzluk kanıtı değildir.</div></div>
           <div class="detail-row"><div class="k">PD/DD</div><div>Piyasa Değeri / Defter Değeri: şirket, muhasebedeki özkaynağının kaç katına satılıyor? 1'in altı "defterinden ucuz" demek; ama zarar eden şirkette defter eriyebilir — yine sektörle birlikte oku.</div></div>
           <div class="detail-row"><div class="k">FAVÖK</div><div>Faiz, Amortisman ve Vergi Öncesi Kâr: şirketin ANA işinden ürettiği kâr. Net kârdan farkı: kur farkı, faiz gibi işle ilgisiz kalemleri dışarıda bırakır. Bankalarda yapısal olarak hesaplanmaz.</div></div>
-          <div class="detail-row"><div class="k">Ciro</div><div>Satış geliri (burada son 12 ay toplamı). Büyüme oranı bir önceki yılın aynı dönemiyle kıyastır.</div></div>
-          <div class="detail-row"><div class="k">Net kâr</div><div>Her şey ödendikten sonra kalan (son 12 ay). Eksiyse şirket o dönemde zarar etmiş.</div></div>
+          <div class="detail-row"><div class="k">Ciro</div><div>Kaynağın raporlanan dönem için verdiği gelir/hasılat alanı. Ana kaynakta ara dönemler mali yıl başından dönem sonuna kadar birikimlidir (YTD); burada yıllıklandırma veya son 12 ay toplamına dönüştürme yapılmaz. Büyüme, önceki yılın aynı rapor dönemiyle kıyastır.</div></div>
+          <div class="detail-row"><div class="k">Net kâr</div><div>Raporlanan dönemin net kârı; burada son 12 ay toplamına dönüştürülmez. Eksiyse şirket o dönemde zarar etmiş.</div></div>
           <div class="detail-row"><div class="k">Özkaynak</div><div>Şirketin "kendi parası": varlıklar − borçlar. Eksi özkaynak ciddi bir uyarı işaretidir.</div></div>
           <div class="detail-row"><div class="k">Net borç</div><div>Borçlar − kasadaki nakit. Eksi çıkması iyidir: kasadaki para borçtan fazla demek.</div></div>
-          <div class="detail-row"><div class="k">Net marj</div><div>100 TL satıştan kaç TL net kâr kaldığı. Sektörden sektöre çok değişir — market %2 ile yaşar, yazılımcı %20 ister.</div></div>
-          <div class="detail-row"><div class="k">ROE</div><div>Özkaynak kârlılığı: şirket, ortaklarının parasıyla yılda yüzde kaç kazanıyor? Uzun vadede mevduat/enflasyonun altındaysa ortak olmanın anlamı sorgulanır.</div></div>
-          <div class="detail-row"><div class="k">Piyasa değeri</div><div>Bugün şirketin TAMAMINI borsa fiyatından almanın bedeli: fiyat × pay adedi.</div></div>
+          <div class="detail-row"><div class="k">Net marj</div><div>Raporlanan dönem net kârının aynı dönemin gelir/hasılatına oranı. Sektörler arasında gelir tanımı ve kârlılık düzeyi farklı olabilir.</div></div>
+          <div class="detail-row"><div class="k">ROE</div><div>Raporlanan dönem net kârının mevcut özkaynak gözlemlerinin ortalamasına oranı. Buradaki oran yıllıklandırılmaz; yıllık getiriyle doğrudan kıyaslanmamalıdır.</div></div>
+          <div class="detail-row"><div class="k">Piyasa değeri</div><div>Paketin fiyatı × pay adedi. Finansal kartta paketin son kapanışı kullanılır; ekrandaki gün içi fiyatla yeniden hesaplanmaz.</div></div>
         </div>
         <p class="muted" style="margin-top:6px">Hiçbir oran tek başına karar verdirmez; bu yüzden Sektör sekmesi aynı işi yapan şirketlerle kıyaslar. Yatırım tavsiyesi değildir.</p>
       </details>
@@ -429,7 +430,7 @@
 /* Görünür build kimliği: commit hash'ine bağlı olmayan, monoton CalVer
    YYYY.MM.DD.ordinal. Her webapp release adayında ordinal artırılır; bu kimlik
    tek başına deploy/canlılık iddiası değildir. */
-const APP_BUILD_ID="2026.11.12.1";
+const APP_BUILD_ID="2026.11.13.1";
 function applyAppBuildId(){
   document.documentElement.dataset.appBuildId=APP_BUILD_ID;
   const el=document.getElementById("appBuildId");
@@ -2412,7 +2413,7 @@ function loadAdaylar(){
       <td class=muted>${esc(String(r["Şirket Adı"]||"").slice(0,20))}</td>
       <td class=num data-src="${quote?esc(quote.source):''}">${quote?fmt(quote.price):"-"}${priceBadgeHtml(quote)}</td>
       <td class="num ${changeCellCls(chg)}">${fmtChangeCell(chg)}</td>
-      <td class=num>${fmtPresent(r[basis.score] ?? r["V3 Skor"] ?? r["V2 Skor"] ?? r["Karar Skoru"],1)}</td></tr>`;
+      <td class=num>${fmtPresent(r[basis.score],1)}</td></tr>`;
   });
   el.innerHTML = html;
 }
@@ -3467,12 +3468,13 @@ function renderDetail(options={}){
     <div class="metric" data-src="${quote?esc(quote.source):''}"><div class="label">Fiyat</div><div class="value">${quote?fmt(quote.price):"-"}</div>${priceBadgeHtml(quote)}</div>
     <div class="metric"><div class="label">Günlük %</div><div class="value ${changeCellCls(chg)}">${fmtChangeCell(chg)}</div><div class="muted">hafta %${fmtPresent(row["Haftalık Değişim %"],1)}</div></div>
     <div class="metric"><div class="label">Seçim fiyatı</div><div class="value">${selectionPrice!==null?fmt(selectionPrice):"-"}</div><div class="muted">tarihsel referans</div></div>
-    <div class="metric"><div class="label">V3 Sıra</div><div class="value">${fmtIntPresent(row["V3 Sıra"])}</div><div class="muted">V2 sıra ${fmtIntPresent(row["V2 Sıra"])}</div></div>
-    <div class="metric"><div class="label">V3 Skor</div><div class="value">${fmtPresent(row["V3 Skor"],1)}</div><div class="muted">karar ${fmtPresent(row["Karar Skoru"],0)}</div></div>
+    <div class="metric"><div class="label">V3 Sıra</div><div class="value">${fmtIntPresent(row["V3 Sıra"])}</div><div class="muted">adaylar arasındaki göreli sıra · V2 sıra ${fmtIntPresent(row["V2 Sıra"])}</div></div>
+    <div class="metric"><div class="label">V3 Skor</div><div class="value">${fmtPresent(row["V3 Skor"],1)}</div><div class="muted">bileşik karar skoru ${fmtPresent(row["Karar Skoru"],0)}</div></div>
   </div>`;
+  html += '<div class="detail-note">V3 adaylar arasındaki bileşik sıralamadır; tek başına AL kararı değildir. Nihai karar teknik sinyal ve piyasa kurallarını, izleme penceresi kısa vade koşullarını değerlendirir. Üst sıradaki bir aday İZLE kararı veya zayıf kısa vade değerlendirmesi alabilir.</div>';
   html += '<div class="detail-grid">';
   [
-    ["Nihai karar", detailField(row,"Nihai Karar")],
+    ["Nihai karar (teknik)", detailField(row,"Nihai Karar")],
     ["Teknik sinyal", detailField(row,"Teknik Sinyal")],
     ["Piyasa rejimi", detailField(row,"Piyasa Rejimi")],
     ["Sektör", detailField(row,"Sektör")],
@@ -3484,12 +3486,14 @@ function renderDetail(options={}){
     ["Kırmızı bayrak", fmtIntPresent(row["Kırmızı Bayrak Sayısı"])],
     ["RS / RSI", `RS20 ${fmtPresent(row["rs_20"],2)} | RSI ${fmtPresent(row["RSI 14"],1)}`],
     ["Hacim / MACD", `${detailField(row,"Hacim Sinyali")} | ${detailField(row,"MACD Sinyali")}`],
-    ["Yakın hedef", detailField(row,"Yakın Hedef Bölgesi")],
-    ["İzleme", `${detailField(row,"İzleme Penceresi")} | ${detailField(row,"2 Haftalık Potansiyel")}`],
+    ["İzleme penceresi", detailField(row,"İzleme Penceresi")],
+    ["Hareket kapasitesi (sezgisel)", detailField(row,"2 Haftalık Potansiyel")],
+    ["Yukarı fiyat referansı (senaryo)", detailField(row,"Yakın Hedef Bölgesi")],
   ].forEach(([k,v])=>{ html += renderDetailRow(k,v); });
   html += '</div>';
+  html += '<div class="detail-note">Hareket kapasitesi, ATR oynaklığı ve 20 günlük tepeye mesafeden türetilir; izleme koşulları ve risklerle ayarlanır. Yön veya iki haftalık getiri tahmini değildir. Yukarı fiyat referansı tarama kapanışına eklenen hareket varsayımıdır; hedef fiyat tahmini veya ulaşılma olasılığı sunmaz.</div>';
   const note=detailField(row,"Kısa Vade Notu","");
-  if(note) html += `<div class="detail-note">${esc(note)}</div>`;
+  if(note) html += `<div class="detail-note">Kısa vade değerlendirmesi: ${esc(note)}</div>`;
   out.innerHTML=html;
   if(options.renderChart!==false) renderDetailChart(sym);
   renderFin(sym);
@@ -3497,7 +3501,9 @@ function renderDetail(options={}){
 
 /* Son Bilanço bölümü (bundle.fin — otomatik fundamentals tarihçesinin son dönemi) */
 function fmtTL(x){
-  const n=num(x); if(n===null) return "-";
+  // Financial bundle amounts are JSON numbers; never coerce malformed data.
+  if(typeof x!=="number" || !Number.isFinite(x)) return "-";
+  const n=x;
   const abs=Math.abs(n);
   if(abs>=1e9) return (n/1e9).toLocaleString("tr-TR",{maximumFractionDigits:2})+" mlr";
   if(abs>=1e6) return (n/1e6).toLocaleString("tr-TR",{maximumFractionDigits:1})+" mn";
@@ -3510,29 +3516,31 @@ function fmtTL(x){
    aday artifact'ine bağlıdır ve bu yardımcıdan ASLA üretilmez. */
 function finSummaryCardsHtml(sym){
   const fin=S.chartBundle && (S.chartBundle.fin||{})[normSymbol(sym)];
+  const number=(v)=>typeof v==="number" && Number.isFinite(v) ? v : null;
   // renderFin ile AYNI eşik: metadata-only girdi kart üretmez.
-  if(!fin || (!fin.period_label && num(fin.revenue)===null && num(fin.equity_spot)===null)) return "";
-  const pct=(v)=>{const n=num(v); return n===null?"-":"%"+fmt(n*100,1);};
+  if(!fin || (!fin.period_label && number(fin.revenue)===null && number(fin.equity_spot)===null)) return "";
+  const pct=(v)=>{const n=number(v); return n===null || !Number.isFinite(n*100)?"-":"%"+fmt(n*100,1);};
   return `
-      <div class="metric"><div class="label">F/K / PD-DD</div><div class="value">${fmt(fin.pe,1)} / ${fmt(fin.pb,2)}</div><div class="muted">${esc(fin.period_label||"")}</div></div>
-      <div class="metric"><div class="label">Piyasa değeri</div><div class="value">${fmtTL(fin.market_cap)}</div><div class="muted">TL</div></div>
+      <div class="metric"><div class="label">F/K / PD-DD</div><div class="value">${fmtPresent(number(fin.pe),1)} / ${fmtPresent(number(fin.pb),2)}</div><div class="muted">Rapor dönemi ${esc(fin.period_label||"?")} · F/K: son 12 ay kârı · PD/DD: dönem sonu özkaynağı</div></div>
+      <div class="metric"><div class="label">Piyasa değeri</div><div class="value">${fmtTL(fin.market_cap)}</div><div class="muted">TL · son kapanış</div></div>
       <div class="metric"><div class="label">Net marj / ROE</div><div class="value">${pct(fin.net_margin)} / ${pct(fin.roe)}</div><div class="muted">son bilanço</div></div>`;
 }
 function renderFin(sym){
   const out=document.getElementById("finOut");
   if(!out) return;
   const fin=S.chartBundle && (S.chartBundle.fin||{})[normSymbol(sym)];
+  const number=(v)=>typeof v==="number" && Number.isFinite(v) ? v : null;
   // Metadata-only girdi (PR #271: yalnız isim/sektör zenginleştirmesi almış,
   // bilanço tarihçesi olmayan sembol) boş bir tablo gibi görünmesin.
-  if(!fin || (!fin.period_label && num(fin.revenue)===null && num(fin.equity_spot)===null)){
+  if(!fin || (!fin.period_label && number(fin.revenue)===null && number(fin.equity_spot)===null)){
     out.innerHTML='<div class="muted" style="margin-top:8px">Son bilanço verisi bulunamadı.</div>'; return; }
   // Tarihçe oranları KESİR tutar (−0.2146 = %−21.5); gösterimde ×100.
-  const g=(v,d)=>{const n=num(v); return n===null?"-":"%"+fmt(n*100,d??1);};
+  const g=(v,d)=>{const n=number(v); return n===null || !Number.isFinite(n*100)?"-":"%"+fmt(n*100,d??1);};
   let html=`<h2 style="margin-top:12px">Son Bilanço <span class="pill">${esc(fin.period_label||"?")}</span></h2>`;
   html+='<div class="detail-grid">';
   [
-    ["Ciro (yıllıklandırılmış)", fmtTL(fin.revenue)+" TL"+(num(fin.revenue_growth)!==null?`  (büyüme ${g(fin.revenue_growth)})`:"")],
-    ["Net kâr", fmtTL(fin.net_income)+" TL"+(num(fin.net_income_growth)!==null?`  (büyüme ${g(fin.net_income_growth)})`:"")],
+    ["Ciro (raporlanan dönem)", fmtTL(fin.revenue)+" TL"+(number(fin.revenue_growth)!==null?`  (büyüme ${g(fin.revenue_growth)})`:"")],
+    ["Net kâr (raporlanan dönem)", fmtTL(fin.net_income)+" TL"+(number(fin.net_income_growth)!==null?`  (büyüme ${g(fin.net_income_growth)})`:"")],
     ["FAVÖK", fmtTL(fin.ebitda)+" TL"],
     ["İşletme nakit akışı", fmtTL(fin.operating_cf)+" TL"],
     ["Yatırım harcamaları", fmtTL(fin.capex)+" TL"],
@@ -3542,10 +3550,11 @@ function renderFin(sym){
     ["Net borç", fmtTL(fin.net_debt)+" TL"],
     ["Piyasa değeri", fmtTL(fin.market_cap)+" TL"],
     ["Net marj / ROE", `${g(fin.net_margin)} / ${g(fin.roe)}`],
-    ["F/K / PD-DD", `${fmt(fin.pe,1)} / ${fmt(fin.pb,2)}`],
+    ["F/K / PD-DD", `${fmtPresent(number(fin.pe),1)} / ${fmtPresent(number(fin.pb),2)}`],
     ["Açıklanma", fmtDate(fin.announcement)],
   ].forEach(([k,v])=>{ html+=renderDetailRow(k,v); });
-  html+='</div><div class="muted" style="margin-top:4px">Kaynak: otomatik fundamentals tarihçesi (akşam üretiminde tazelenir).</div>';
+  html+='</div><div class="detail-note">Finansal tablo kalemleri raporlanan döneme aittir; ana kaynaktaki ara dönem akışları mali yıl başından dönem sonuna kadar birikimlidir (YTD). Burada yıllıklandırma yapılmaz. F/K son 12 aylık kârı, PD/DD dönem sonu özkaynağını kullanır; piyasa değeri paketin kapanış fiyatına dayanır.</div>';
+  html+='<div class="muted" style="margin-top:4px">Kaynak: otomatik fundamentals tarihçesi ve paket çarpan hesabı. “-” veri yok veya geçerli sayı yok demektir; sıfır değildir. Paket, eksik oran nedenini ve her değerin doğrulama durumunu taşımaz; sayı gösterilmesi bağımsız doğrulama anlamına gelmez.</div>';
   out.innerHTML=html;
 }
 
